@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cavelle cakes</title>
+<meta name="claude:search" content="Single-page website for a premium chocolate cake shop. Scrolling opens a drip cake into its layers, drops chocolate petals on a second cake and draws a golden ring around a third. Dark brown and white, with cake carousels, details and contact.">
+<link rel="preload" href="font/gilda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero-bg.webp" as="fetch" type="image/webp" crossorigin fetchpriority="high">
+<meta name="description" content="Premium chocolate cakes, made to order.">
+<meta name="theme-color" content="#160c07">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<header id="nav">
+  <a class="logo" href="#home">CAVELLE</a>
+  <nav id="menu" aria-label="Main">
+    <a href="#collections">Collections</a>
+    <a href="#atelier">Atelier</a>
+    <a href="#story">Story</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="ico" id="searchBtn" aria-label="Search cakes"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+  <button class="ico" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+</header>
+
+<main>
+  <!-- 1. Hero: scroll opens the cake -->
+  <section class="scene" id="home" data-dark style="--len:340">
+    <div class="pin">
+      <canvas id="heroCanvas" role="img" aria-label="A chocolate drip cake that separates into its layers as you scroll"></canvas>
+      <div class="copy">
+        <h1>The art<br>of the cake</h1>
+        <p>Crafted for unforgettable moments.</p>
+      </div>
+      <a class="mouse" href="#collections" aria-label="Scroll down"><i></i></a>
+    </div>
+  </section>
+
+  <!-- 2. Collections -->
+  <section class="light" id="collections">
+    <h2 class="mid rise">Collections</h2>
+    <p class="mid sub rise">Catalogue</p>
+    <div class="slider rise">
+      <button class="arr prev" aria-label="Previous cakes"></button>
+      <div class="track cards" id="cards" tabindex="0" aria-label="Cake collections"></div>
+      <button class="arr next" aria-label="Next cakes"></button>
+      <div class="dots"></div>
+    </div>
+  </section>
+
+  <!-- 3. Craft: scroll drops the chocolate -->
+  <section class="scene" id="atelier" data-dark style="--len:280">
+    <div class="pin">
+      <canvas id="craftCanvas" role="img" aria-label="Chocolate petals and truffles landing on a layered cake as you scroll"></canvas>
+      <div class="copy">
+        <h2>Craft</h2>
+        <p>Every petal is tempered, shaped and placed by hand.</p>
+        <a class="btn ghost" href="#details">See the details</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Details -->
+  <section class="paper" id="details">
+    <h2 class="mid rise">Details</h2>
+    <div class="slider big rise">
+      <button class="arr prev" aria-label="Previous picture"></button>
+      <div class="track" id="wide" tabindex="0" aria-label="Close-up pictures">
+        <figure>
+          <img src="img/d1.webp" alt="Glazed chocolate cake with a slice removed" loading="lazy">
+          <figcaption><h3>Cake collections</h3><p>Glazed, layered, sliced to order.</p><button class="btn solid" data-cake="7">View the cake</button></figcaption>
+        </figure>
+        <figure><img src="img/d2.webp" alt="Slice of chocolate cake with caramel cream" loading="lazy"></figure>
+        <figure><img src="img/d3.webp" alt="Whipped cream peaks and chocolate petals" loading="lazy"></figure>
+      </div>
+      <button class="arr next" aria-label="Next picture"></button>
+    </div>
+    <h3 class="rowhead rise">Cake collections</h3>
+    <div class="slider rise">
+      <button class="arr prev" aria-label="Previous cakes"></button>
+      <div class="track plain" id="plain" tabindex="0" aria-label="More cakes"></div>
+      <button class="arr next" aria-label="Next cakes"></button>
+    </div>
+  </section>
+
+  <!-- 5. Experience: scroll draws the golden ring -->
+  <section class="scene" id="story" data-dark style="--len:320">
+    <div class="pin">
+      <canvas id="ringCanvas" role="img" aria-label="A cake in a ballroom with small desserts circling on a golden ring"></canvas>
+      <div class="copy">
+        <h2>Cavelle<br>experience</h2>
+        <p>A tasting table, set for two or two hundred.</p>
+        <a class="btn ghost" href="#contact">Plan yours</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Contact -->
+  <section class="paper end" id="contact">
+    <h2 class="mid rise">Order a cake</h2>
+    <p class="mid lead rise">Tell us the date, the number of guests and the flavour you love. We suggest ordering at least three days ahead.</p>
+    <p class="mid rise"><a class="btn black" href="tel:+920000000000">Call 0000 0000000</a></p>
+    <p class="mid rise mail"><a href="mailto:hello@example.com">hello@example.com</a></p>
+  </section>
+</main>
+
+<footer>
+  <a class="logo" href="#home">CAVELLE</a>
+  <p>Open daily, 10 am to 10 pm</p>
+  <p class="note">Sample name, prices and contact details. Replace them with your own.</p>
+</footer>
+
+<button id="fab" aria-label="Quick help" aria-expanded="false" aria-controls="help"><i></i></button>
+<div id="help" hidden>
+  <p>How can we help?</p>
+  <a href="#collections">Choose a cake</a>
+  <a href="#contact">Place an order</a>
+</div>
+
+<dialog id="cakeBox" aria-labelledby="cName">
+  <button class="x" aria-label="Close"></button>
+  <img id="cImg" alt="">
+  <div><h3 id="cName"></h3><p id="cText"></p><p id="cMeta"></p><a class="btn black" href="#contact">Order this cake</a></div>
+</dialog>
+
+<dialog id="searchBox" aria-label="Search cakes">
+  <button class="x" aria-label="Close"></button>
+  <label for="q">Search cakes</label>
+  <input id="q" type="text" enterkeyhint="search" placeholder="Chocolate, berry, vanilla" autocomplete="off">
+  <div id="found"></div>
+</dialog>
+
+<script src="script.js?v=2"></script>
+</body>
+</html>
