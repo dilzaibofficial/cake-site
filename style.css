@@ -15,7 +15,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* navigation */
 header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:20px;height:72px;padding:0 var(--pad);color:var(--cream);transition:color .4s,background .4s}
 header::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(16,8,4,.85),transparent);transition:opacity .4s}
-header.onlight{color:var(--ink);background:rgba(255,255,255,.93)}header.onlight::before{opacity:0}
+header.soft::before{opacity:0}header.onlight{color:var(--ink);background:rgba(255,255,255,.93)}header.onlight::before{opacity:0}
 .logo{font:clamp(24px,2vw,32px)/1 var(--serif);letter-spacing:.06em;text-decoration:none}
 nav{display:flex;gap:clamp(20px,2.8vw,52px);margin:auto}
 nav a{position:relative;padding:12px 0;font-size:14px;font-weight:600;text-decoration:none}
@@ -24,6 +24,9 @@ nav a:hover::after,nav a.on::after{transform:none}
 .ico{width:44px;height:44px;padding:11px;margin-right:-11px}
 .ico svg{display:block;width:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
 #burger{display:none}
+#bagBtn{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border:1px solid currentColor;border-radius:24px;font-size:14px;font-weight:600;transition:background .3s,color .3s}
+#bagBtn:hover{background:var(--gold);color:var(--ink)}#bagBtn svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+#bagCount:empty{display:none}#bagCount{min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--gold);color:var(--ink);font-size:13px;line-height:20px;text-align:center}
 
 /* pinned scroll scenes */
 .scene{position:relative;height:calc(var(--len)*1vh);background:var(--choc);color:var(--cream)}
@@ -45,6 +48,19 @@ nav a:hover::after,nav a.on::after{transform:none}
 .ghost:hover{background:var(--cream);color:var(--choc);border-color:var(--cream)}
 .solid{background:#fff;color:var(--ink);border-color:#fff}.solid:hover{background:var(--gold);border-color:var(--gold)}
 .black{background:var(--ink);color:#fff;border-color:var(--ink)}.black:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+
+/* cookie bands */
+.bake{position:relative;overflow:clip}
+.bakelayer{position:absolute;inset:0;z-index:2;pointer-events:none}.bakepin{position:sticky;top:0;height:100vh;height:100svh}
+.bakepin canvas{position:absolute;right:max(0px,2vw);top:50%;width:min(58vw,100svh);aspect-ratio:1;transform:translateY(-50%)}
+.band{height:120vh}.hold{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:72px var(--pad) 0}
+.cream{background:#f6ead9;color:#3a2016}.brown{background:#3a2116;color:var(--cream)}.caramel{background:#b86a2c;color:#fff6ea}
+.say{max-width:min(680px,42vw);will-change:opacity}.say h2{font-size:clamp(40px,5vw,88px);line-height:1.02}
+.say p{margin:20px 0 28px;font-size:clamp(17px,1.25vw,20px);max-width:26em}
+.round{border-radius:30px;background:#3a2116;border-color:#3a2116;color:var(--cream)}.round:hover{background:#b86a2c;border-color:#b86a2c}
+.seal{position:absolute;right:max(24px,4vw);top:13vh;width:clamp(120px,13vw,190px);animation:turn 24s linear infinite}
+.seal text{font:600 17px Mulish,sans-serif;fill:currentColor}@keyframes turn{to{transform:rotate(1turn)}}
+#cookie-shop{padding-top:clamp(72px,7vw,120px)}
 
 /* light sections */
 .light,.paper{padding:clamp(88px,9vw,150px) var(--pad) clamp(64px,7vw,110px)}
@@ -97,10 +113,16 @@ dialog{border:0;padding:0;color:var(--ink);background:#fff;max-height:90vh;overf
 .x::before,.x::after{content:"";position:absolute;left:12px;right:12px;top:21px;height:1.5px;background:currentColor;transform:rotate(45deg)}.x::after{transform:rotate(-45deg)}
 #cakeBox{width:min(860px,92vw)}#cakeBox[open]{display:grid;grid-template-columns:1fr 1fr}
 #cakeBox img{height:100%;object-fit:cover}#cakeBox div{padding:64px 36px 40px}#cakeBox h3{font-size:32px}#cText{margin:12px 0}#cMeta{margin-bottom:24px;color:var(--soft)}
+#bagBox{width:min(520px,92vw);padding:28px}#bagBox h3{font-size:30px}#bagList{list-style:none;margin:18px 0 0;padding:0}
+#bagList li{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid #ebe3da}#bagList img{width:56px;height:60px;object-fit:cover}
+#bagList li>div:nth-child(2){flex:1}#bagList b,#bagList span{display:block}#bagList span{color:var(--soft);font-size:15px}
+.qty{display:flex;align-items:center}.qty button{width:44px;height:44px;font-size:20px}#bagList .qty span{min-width:20px;text-align:center;color:var(--ink)}
+#bagEnd{padding-top:18px;border-top:1px solid var(--ink)}#bagEnd p{display:flex;justify-content:space-between;margin-bottom:16px;font-size:18px}#bagEnd .btn{width:100%;justify-content:center}#bagEnd[hidden]{display:none}
 #searchBox{width:min(560px,92vw);padding:28px;margin-top:12vh}#searchBox label{font:26px var(--serif)}
 #q{width:100%;height:52px;margin:14px 0;padding:0 14px;font:16px Mulish,sans-serif;border:1px solid #cfc3b8;border-radius:0;background:#fff;color:var(--ink)}
 #found button{display:flex;align-items:center;gap:14px;width:100%;padding:8px 0;text-align:left;border-top:1px solid #ebe3da}#found img{width:52px;height:56px;object-fit:cover}
 
+@media(min-width:761px) and (min-aspect-ratio:1001/1000){nav{position:absolute;left:50%;transform:translateX(-50%)}#searchBtn{margin-left:auto}}
 @media(max-width:1000px){.track>*{flex-basis:calc((100% - 14px)/2)}}
 @media(max-width:760px),(max-aspect-ratio:1/1){
   header{height:64px}#burger{display:block}#searchBtn{margin:0 -8px 0 auto}
@@ -109,6 +131,11 @@ dialog{border:0;padding:0;color:var(--ink);background:#fff;max-height:90vh;overf
   header.open{color:var(--cream);background:none}
   .copy,#atelier .copy{top:calc(64px + 5svh);bottom:auto;transform:none;max-width:none;right:var(--pad)}
   .copy::before{margin-bottom:18px}.copy p{margin-top:12px}.copy .btn{margin-top:18px}
+  #searchBtn{margin:0 0 0 auto}#bagBtn{position:relative;border:0;padding:0 10px;margin:0 -14px}#bagBtn .lbl{display:none}#bagBtn:hover{background:none;color:inherit}#bagBtn svg{width:22px}
+  #bagCount{position:absolute;right:0;top:4px}
+  .bakepin canvas{right:auto;left:50%;top:auto;bottom:1svh;width:min(108vw,64svh);transform:translateX(-50%)}
+  .hold{align-items:flex-start;padding-top:calc(64px + 4svh)}.say{max-width:none}.say p{margin:14px 0 18px}
+  .seal{display:none}
 }
 @media(max-width:600px){
   .cards>*,.plain>*{flex-basis:74%}.big .track>*{flex-basis:92%}
